@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Đo Vẽ">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#16191b">
+<title>Đo Vẽ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--nen:#16191b;--nen2:#1f2427;--nen3:#2a3034;--vien:#363d42;--chu:#d9dddf;--mo:#8f999f;--nhan:#6fa3a8;--nhan2:#2f4a4d;--vang:#c9b458;--do:#b4655f;--at:env(safe-area-inset-top,0px);--ab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nen);color:var(--chu);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:var(--at)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;touch-action:manipulation}
+button:disabled{opacity:.35}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+input,select,textarea{font:16px/1.3 inherit;font-family:inherit;color:var(--chu);background:#121517;border:1px solid var(--vien);border-radius:7px;padding:8px 9px;width:100%;min-width:0;-webkit-appearance:none;appearance:none;user-select:text;-webkit-user-select:text}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--nhan)}
+input[type=checkbox]{width:40px;height:24px;border-radius:12px;padding:0;position:relative;flex:none;background:#3a4247;border:0}
+input[type=checkbox]::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#cfd5d8;top:2px;left:2px;transition:left .12s}
+input[type=checkbox]:checked{background:var(--nhan)}input[type=checkbox]:checked::after{left:18px}
+#dau{display:flex;align-items:center;gap:2px;height:44px;padding:0 4px;background:var(--nen);border-bottom:1px solid var(--vien);flex:none}
+#dau button{width:42px;height:42px;display:grid;place-items:center;border-radius:8px}
+#dau button:active,#cu button:active,#phai button:active{background:var(--nen3)}
+#ten{flex:1;min-width:0;text-align:left!important;width:auto!important;display:block!important;padding:0 6px!important}
+#ten b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ten small{display:block;color:var(--mo);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#td{display:flex;gap:10px;align-items:center;height:26px;padding:0 10px;background:#0f1213;border-bottom:1px solid var(--vien);font:12.5px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--mo);flex:none;white-space:nowrap;overflow:hidden}
+#td b{font-weight:500;color:var(--chu)}#td .bat{color:var(--vang);margin-left:auto}
+#giua{position:relative;flex:1;min-height:0}
+#ve{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#phai{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:7px}
+#phai button{width:46px;height:46px;border-radius:10px;background:rgba(31,36,39,.9);border:1px solid var(--vien);display:grid;place-items:center;position:relative;font-size:9.5px;line-height:1;color:var(--chu)}
+#phai button svg{width:21px;height:21px;margin-bottom:-5px}
+#phai button.on{background:var(--nhan2);border-color:var(--nhan)}
+#lv{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:7px;max-width:62%;height:34px;padding:0 10px;border-radius:9px;background:rgba(31,36,39,.9);border:1px solid var(--vien);font-size:13px}
+#lv i,.o{width:14px;height:14px;border-radius:3px;flex:none;display:inline-block;border:1px solid #0006}
+#lv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zum{position:absolute;left:8px;bottom:8px;display:flex;gap:6px}#zum button{width:46px;height:42px;border-radius:10px;background:rgba(31,36,39,.9);border:1px solid var(--vien);display:grid;place-items:center}#zum button:active{background:var(--nen3)}
+#dan{position:absolute;left:8px;top:50px;background:rgba(15,18,19,.88);border:1px solid var(--vien);border-radius:9px;padding:7px 10px;font-size:13px;display:none;max-width:70%}
+#dan b{font-size:19px;font-weight:600}
+#nhac{flex:none;background:var(--nen2);border-top:1px solid var(--vien);padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+#nhac .h{display:flex;gap:6px;align-items:center;min-height:30px}
+#nhac .n{flex:1;min-width:0;font-size:13px;color:var(--mo)}#nhac .n b{color:var(--chu);font-weight:600}
+#nhac .cuon{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#nhac .cuon::-webkit-scrollbar{display:none}
+.nut{background:var(--nen3);border:1px solid var(--vien);border-radius:8px;height:34px;padding:0 11px;font-size:13.5px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--chu);text-decoration:none}
+.nut svg{width:17px;height:17px}.nut:active{background:#394147}.nut.chinh{background:var(--nhan2);border-color:var(--nhan)}.nut.xoa{color:#d79c97}.nut.lon{height:42px;font-size:15px}
+.nut.on{background:var(--nhan2);border-color:var(--nhan)}
+#nhac label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mo);flex:1;min-width:0}#nhac input{padding:5px 7px;height:34px}
+#cu{flex:none;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:var(--nen);border-top:1px solid var(--vien);padding:3px 4px calc(3px + var(--ab))}
+#cu button{height:43px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;color:var(--mo)}#cu svg{width:20px;height:20px}
+@media (max-width:430px){#cu button{font-size:9.8px;letter-spacing:-.1px}}@media (min-width:700px),(max-height:480px){#cu{grid-template-columns:repeat(16,1fr)}}
+#cu button.on{background:var(--nhan2);color:#e6eeee}
+#phu{position:fixed;inset:0;background:#0007;display:none;z-index:5}
+#tam{position:fixed;left:0;right:0;bottom:0;max-height:calc(88% - var(--at));background:var(--nen2);border-radius:14px 14px 0 0;border-top:1px solid var(--vien);z-index:6;display:none;flex-direction:column;max-width:640px;margin:0 auto}
+#tam header{display:flex;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--vien);flex:none}#tam header b{flex:1;font-size:16px;font-weight:600}
+#tam header button{width:38px;height:38px;display:grid;place-items:center}
+#than{overflow-y:auto;padding:10px 14px calc(14px + var(--ab));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#than p{margin:6px 0;color:var(--mo);font-size:13px}#than h4{margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--nhan)}#than h4:first-child{margin-top:2px}
+.hang{display:flex;gap:8px;align-items:center;margin:7px 0}.hang>label{flex:1;min-width:0;font-size:12px;color:var(--mo)}.hang>label>input,.hang>label>select{margin-top:3px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.luoi .nut{height:58px;flex-direction:column;font-size:12.5px;gap:4px;white-space:normal;text-align:center;line-height:1.15;padding:4px}
+.ds{display:flex;align-items:center;gap:9px;min-height:44px;border-bottom:1px solid #2b3135;padding:3px 0;width:100%;text-align:left}
+.ds .m{flex:1;min-width:0;text-align:left}.ds .m b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds .m small{color:var(--mo);font-size:12px;display:block;font-variant-numeric:tabular-nums}
+.ds .ic{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;flex:none;color:var(--mo)}.ds .ic.on{color:var(--chu)}.ds.dang{background:linear-gradient(90deg,#2f4a4d88,transparent)}
+.the{display:flex;gap:4px;background:#14181a;border-radius:9px;padding:3px;margin-bottom:8px}.the button{flex:1;height:32px;border-radius:7px;font-size:12.5px;color:var(--mo)}.the button.on{background:var(--nen3);color:var(--chu)}
+.mau{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:8px 0}.mau button{height:34px;border-radius:7px;border:2px solid transparent}.mau button.on{border-color:#fff}
+pre.xem{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#121517;border-radius:8px;padding:8px;overflow-x:auto;margin:6px 0;max-height:190px;user-select:text;-webkit-user-select:text}
+@media (min-width:700px){#tam{left:auto;right:10px;bottom:calc(10px + var(--ab));width:400px;max-width:none;border-radius:14px;border:1px solid var(--vien);max-height:calc(100% - 90px - var(--at))}#phu{background:#0003}}
+@media (max-height:480px){#phai{flex-direction:row}}
+.o16{display:block;margin:7px 0;font-size:12px;color:var(--mo)}.o16 input{margin-top:3px}.o16 em{font-style:normal;display:block;min-height:15px;font-size:11.5px}.o16.loi input{border-color:var(--do)}.o16.loi em{color:#d79c97}.o16.canh input{border-color:var(--vang)}.o16.canh em{color:var(--vang)}.o16.dung em{color:var(--nhan)}
+#bao{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(200px + var(--ab));background:#101314ee;border:1px solid var(--vien);padding:9px 14px;border-radius:10px;font-size:14px;z-index:9;max-width:88%;opacity:0;transition:opacity .15s;pointer-events:none;text-align:center}
+#bao.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="dau"></div>
+<div id="td"></div>
+<div id="giua">
+  <canvas id="ve"></canvas>
+  <button id="lv"></button>
+  <div id="dan"></div>
+  <div id="phai"></div>
+  <div id="zum"></div>
+</div>
+<div id="nhac"></div>
+<div id="cu"></div>
+<div id="phu"></div>
+<div id="tam"><header><b></b><button aria-label="Đóng"></button></header><div id="than"></div></div>
+<div id="bao"></div>
+<input id="tep" type="file" multiple style="display:none">
+<script src="loi.js"></script>
+<script src="tinh.js"></script>
+<script src="nhan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
