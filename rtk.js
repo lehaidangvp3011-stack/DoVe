@@ -26,6 +26,8 @@ const Rtk = (() => {
     if (trang.protocol === 'https:' && !kin && !/^(localhost|127\.0\.0\.1)$/i.test(ten)) return { loi: 'Bản trên mạng không nối thẳng tới ' + ten + ' được. Dùng địa chỉ https của trạm, hoặc mở app bằng http://' + ten + (m[3] ? ':' + m[3] : '') + ' ngay từ laptop.' };
     return { url: (kin ? 'wss://' : 'ws://') + ten + (m[3] ? ':' + m[3] : '') + '/rtk' };
   }
+  // link tren cua so TramRtk (ma QR / Chép link): …/DoVe/#tram=<ten may>&ma=123456 hoac http://<ip>:8766/#ma=123456 -> { dc, ma }
+  function docLink(s) { const m = /^\s*(https?):\/\/([^\/\s#]+)\/?[^#\s]*#(\S+)/i.exec(String(s || '')); if (!m) return null; const q = {}; for (const c of m[3].split('&')) { const i = c.indexOf('='); if (i > 0) q[c.slice(0, i)] = decodeURIComponent(c.slice(i + 1)); } const dc = q.tram || (q.ma ? m[2] : ''); return /^[A-Za-z0-9.:-]+$/.test(dc) && /^\d{4,8}$/.test(q.ma || '') ? { dc, ma: q.ma } : null; }
   // noi, tu noi lai khi dut. bao(trangThai, chu): 'noi' | 'ok' | 'dut' | 'ma'
   function noi(url, ma, mau, bao) {
     let w = null, dung1 = false, cho = 0, hen = 0, doc = boDoc(), im = 0; const mo = () => {
@@ -38,6 +40,6 @@ const Rtk = (() => {
   }
   // trung binh cac lan do: { e, n, z, xe = lech xa nhat, cx }
   function trungBinh(d) { const s = k => d.reduce((a, m) => a + m[k], 0) / d.length, e = s('e'), n = s('n'), z = d.every(m => m.z != null) ? s('z') : null; return { e, n, z, xe: Math.max(...d.map(m => Math.hypot(m.e - e, m.n - n))), cx: Math.max(...d.map(m => m.cx)) }; }
-  return { TEN, dung, boDoc, diaChi, noi, trungBinh };
+  return { TEN, dung, boDoc, diaChi, docLink, noi, trungBinh };
 })();
 if (typeof module !== 'undefined') module.exports = Rtk;
