@@ -1,6 +1,6 @@
 // app.js - giao dien tien ich DO VE (iPhone / trinh duyet). Du lieu nam tren may (IndexedDB), khong gui di dau.
 'use strict';
-const PHIEN_BAN = '1.2.1';
+const PHIEN_BAN = '1.2.2';
 const $ = s => document.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
 const X = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HINH = {
@@ -427,7 +427,7 @@ function ghiGps() { if (theo === 'rtk') return ghiRtk(); if (!mauGps.length) ret
 function danDuong() {
   const d = $('#dan'); if (!gps && theo == null) { d.style.display = 'none'; return; } d.style.display = 'block'; const rt = theo === 'rtk'; if (!gps) { d.textContent = rt ? ttRtk || 'Đang chờ máy RTK…' : 'Đang bắt GPS…'; return; }
   let h = 'GPS ±' + saiGon(gps.cx) + ' m'; if (rt) { const tre = (Date.now() - gps.t) / 1000, c = cai.rtk.ch; h = '<span class="fx" style="color:' + mauRtk(gps) + '">' + (tre > 3 ? 'MẤT TÍN HIỆU ' + tre.toFixed(0) + ' giây' : gps.may ? 'VỊ TRÍ ĐIỆN THOẠI' : Rtk.TEN[gps.fix] || 'ƯỚC') + '</span>' + (tre > 3 || gps.cx >= 99 ? '' : ' ±' + saiGon(gps.cx) + ' m') + (gps.sat ? ' · ' + gps.sat + ' vệ tinh' : '') + '<br>X ' + gps.n.toFixed(3) + '<br>Y ' + gps.e.toFixed(3) + (gps.z != null ? '<br>Z ' + gps.z.toFixed(3) : '') + '<br><small>Sào ' + cai.rtk.sao.toFixed(2) + ' m · ' + (c ? 'đã chỉnh theo mốc ' + X(c.ten) : 'chưa chỉnh theo mốc') + '</small>'; if (ttRtk && tre > 3) h += '<br><small>' + X(ttRtk) + '</small>'; }
-  if (dich) { const k = Loi.kc([gps.e, gps.n], [dich.e, dich.n]), x = dich.n - gps.n, y = dich.e - gps.e, l = rt && k < 100 ? 3 : 1; h = 'Tới điểm ' + X(dich.so) + '<br><b' + (rt && k <= .03 && gps.fix === 4 ? ' style="color:#7fc58a"' : '') + '>' + k.toFixed(l) + ' m</b>' + (rt && k <= .03 && gps.fix === 4 ? ' đúng mốc' : '') + '<br>' + Math.abs(x).toFixed(l) + ' m về ' + (x >= 0 ? 'Bắc' : 'Nam') + ', ' + Math.abs(y).toFixed(l) + ' m về ' + (y >= 0 ? 'Đông' : 'Tây') + '<br>' + h; } d.innerHTML = h;
+  if (dich) { d.classList.remove('gon'); const k = Loi.kc([gps.e, gps.n], [dich.e, dich.n]), x = dich.n - gps.n, y = dich.e - gps.e, l = rt && k < 100 ? 3 : 1; h = 'Tới điểm ' + X(dich.so) + '<br><b' + (rt && k <= .03 && gps.fix === 4 ? ' style="color:#7fc58a"' : '') + '>' + k.toFixed(l) + ' m</b>' + (rt && k <= .03 && gps.fix === 4 ? ' đúng mốc' : '') + '<br>' + Math.abs(x).toFixed(l) + ' m về ' + (x >= 0 ? 'Bắc' : 'Nam') + ', ' + Math.abs(y).toFixed(l) + ' m về ' + (y >= 0 ? 'Đông' : 'Tây') + '<br>' + h; } d.innerHTML = h;
 }
 
 // ---------- may RTK: qua tram chuyen (laptop) hoac vi tri he thong dien thoai (phan mem hang dua vao)
